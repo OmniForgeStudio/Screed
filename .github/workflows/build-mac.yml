@@ -12,7 +12,7 @@ on:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,14 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: node node_modules/electron/install.js
-      - run: npm run release:mac
-        env:
-          GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+      - run: npm run vendor && npm run check && npx --no-install electron-builder --config electron-builder.config.js --mac --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-release-files
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.blockmap
+            release/latest-mac.yml
+          if-no-files-found: error
+          retention-days: 1
