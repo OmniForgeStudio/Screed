@@ -1,0 +1,7 @@
+name: Ping Mac
+on: workflow_dispatch
+jobs:
+  ping:
+    runs-on: macos-latest
+    steps:
+      - run: echo mac runner works && uname -a
